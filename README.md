@@ -1,42 +1,52 @@
 # Nexo AI
 
-Aplicación web de Nexo AI. La interfaz principal está en `index.html`; utiliza Puter.js para modelos y herramientas.
+Nexo AI es una aplicación web en español que usa Puter.js para acceder a modelos externos y herramientas creativas. La aplicación principal está en `index.html`. Los perfiles de Nexo son configuraciones de instrucciones y enrutamiento: no son cinco modelos neuronales nuevos entrenados desde cero y el proyecto no contiene pesos de modelos locales.
 
-## Actualización 1.2.2 — 24 de noviembre de 2026
+## Edición definitiva — 11 de diciembre de 2026
 
-- El selector superior separa perfiles Nexo y una lista dinámica de hasta 60 motores gratuitos detectados en el catálogo actual de Puter.
-- Se añaden Nexo 4 Lite (deberes y explicaciones), Nexo 4.1 (conversación general) y Nexo 6.0 Patched (reparación de código).
-- Se puede seleccionar un motor gratuito concreto desde el mismo desplegable. La elección se conserva entre chats y vuelve a automático si el motor desaparece del catálogo o deja de figurar como gratuito.
-- Google/Gemini solo aparece si Puter marca la variante como gratuita o publica un coste cero. Las variantes facturables no aparecen en la lista directa.
-- Los modelos se obtienen dinámicamente con `puter.ai.listModels()`; los límites y cuotas del proveedor siguen aplicándose.
+### Cinco especializaciones nuevas
+- **Nexo Tutor:** enseñanza adaptativa, explicaciones por pasos y pistas.
+- **Nexo Study:** apuntes, resúmenes, esquemas y repaso basado en los documentos adjuntos.
+- **Nexo Math:** problemas matemáticos con procedimiento, unidades y comprobación.
+- **Nexo Languages:** traducción, gramática y práctica de idiomas.
+- **Nexo Code Expert:** ingeniería de software, arquitectura, depuración, revisión y entrega de proyectos completos.
 
-## Actualización 1.2.1 — 24 de noviembre de 2026
+Todos los perfiles seleccionan dinámicamente un modelo real del catálogo de Puter. La elección depende de la tarea, modalidad, contexto, límite de salida, disponibilidad y tarifa publicada; si no existe un modelo compatible, Nexo informa en vez de fingir que lo ha ejecutado.
 
-- Enrutamiento economy-first: los modelos gratuitos compatibles se ordenan antes que cualquier opción de pago; las tarifas y el consentimiento de pago existentes siguen vigentes.
-- Fallback explícito ante 402/429: Nexo prueba hasta dos alternativas gratuitas compatibles, también cuando el error llega durante el stream.
-- El fallback integrado del SDK está desactivado para impedir cambios silenciosos de modelo o tarifa.
-- Los timeouts cubren tanto la promesa inicial de Puter como las lecturas del stream; un límite agotado ya no bloquea el resto de la pestaña.
-- El ahorro inteligente reduce el historial y las llamadas auxiliares con el consumo real de Puter. El payload transmite solo roles y texto, no metadatos internos.
-- Los mejoradores auxiliares respetan la pausa de ahorro desde el 50 % y las llamadas desactivan el fallback implícito del SDK.
+### Respuestas largas y entrega
+- Presupuesto predeterminado aumentado a 3.072 tokens para respuestas normales y 8.192 para código/proyectos; hay opciones configurables hasta 8.192 y 12.000 respectivamente.
+- Se amplió el espacio de contexto para no descartar tan pronto archivos y mensajes largos.
+- El streaming lee los metadatos finales del proveedor (`finish_reason` / `stopReason`) y detecta cuando el proveedor termina por límite de salida.
+- Cuando la respuesta se corta por ese límite, aparece **Continuar respuesta**. Nexo conserva el texto parcial y solicita el siguiente tramo sin repetir el principio. Cada continuación es otra solicitud al proveedor y puede consumir recursos adicionales.
+- En entregas de código, Nexo conserva el contenido aunque no pueda transformarlo automáticamente en un archivo descargable.
+- El botón de detener y los errores de transporte conservan el contenido que ya llegó.
 
-## Actualización 1.2.0 — 24 de noviembre de 2026
+### Modelos de pago y suscripciones
+- Nexo consulta tarifas verificables del catálogo de Puter y solo ofrece modelos de pago que estén dentro del límite configurado para cada perfil.
+- Antes de cada solicitud de pago aparece una confirmación con la tarifa publicada y una estimación orientativa; la estimación no es un precio garantizado ni un tope de gasto.
+- No se guarda permiso permanente y no hay cambio silencioso a otro proveedor. Si se rechaza el pago, Nexo intenta una alternativa gratuita compatible.
+- **Los pagos, planes, créditos y facturación se gestionan en Puter, no en Nexo.** Esta aplicación no contiene una pasarela, cartera, checkout ni formularios de tarjeta. Nunca introduzcas datos de pago en Nexo. Las compras requieren autorización del titular de la cuenta y, para menores, de un padre, madre o tutor.
+- El precio de una suscripción o modelo puede cambiar; compruébalo en el sitio oficial de Puter antes de tomar una decisión.
 
-- Nexo conoce la fecha de esta versión y responde localmente cuándo se actualizó.
-- Caché del catálogo de modelos: restaura la lista al iniciar y la actualiza en segundo plano, evitando pedir el catálogo en cada mensaje.
-- Instrucciones reforzadas para juegos 2D HTML autocontenidos: primer frame visible, Canvas 2D, bucle requestAnimationFrame, controles, objetivo, HUD y reinicio.
-- Diagnóstico estático y previsualización aislada de HTML con avisos de errores JavaScript o Canvas sin dibujo.
-- Reparación de HTML bajo petición manual, sin llamadas automáticas adicionales.
+### Seguridad y precisión
+- Los perfiles y nombres de producto no se presentan como modelos entrenados.
+- Los perfiles de estudio respetan el contenido de los archivos fuente y diferencian lo que está documentado de lo que es conocimiento adicional.
+- El perfil de código exige inspeccionar el proyecto, preservar decisiones válidas, entregar archivos completos y distinguir pruebas reales de revisiones estáticas.
+- Los modelos de pago mantienen confirmación por solicitud; los límites de la cuenta y del proveedor siguen vigentes.
 
-## Archivos esenciales
+## Archivos
+- `index.html`: interfaz, chat, perfiles, router, streaming, continuación y creación de archivos.
+- `api/read-url.js`: lector de páginas públicas.
+- `manifest.webmanifest`, `service-worker.js` e `icons/`: instalación PWA y caché.
+- `vercel.json`: configuración de despliegue y cabeceras.
+- `scripts/` y `tests/`: comprobaciones locales.
 
-- `index.html`: aplicación y lógica de cliente.
-- `api/read-url.js`: lector de enlaces públicos.
-- `manifest.webmanifest`, `service-worker.js` e `icons/`: PWA y caché.
-- `vercel.json`: configuración de despliegue.
-- `package.json`: configuración Node y comprobaciones.
+## Despliegue
+Importa el proyecto en Vercel con Node.js 20 o posterior. El lector de enlaces requiere que el endpoint `/api/read-url` esté disponible. La aplicación debe servirse mediante HTTPS para la instalación PWA y algunas funciones del navegador.
 
+## Comprobaciones
 ```bash
 npm run check
 ```
 
-Los perfiles son configuraciones de Nexo, no modelos entrenados desde cero. El catálogo y las cuotas dependen de Puter. La vista previa HTML está aislada y no sustituye probar el juego en los dispositivos objetivo.
+Las pruebas locales comprueban sintaxis y contratos del código. No sustituyen una prueba de chat con una sesión autenticada de Puter; disponibilidad, cuotas, tarifas, límites y latencia dependen de Puter y de la cuenta conectada.
