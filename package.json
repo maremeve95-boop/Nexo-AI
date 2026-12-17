@@ -1,17 +1,16 @@
 {
   "name": "nexo-ai",
-  "version": "1.2.2",
+  "version": "11.0.0",
   "private": true,
-  "description": "Nexo AI — live free Puter model picker, expanded Nexo profiles, and economy-first routing.",
+  "description": "Nexo AI — definitive release with five learning and expert-coding profiles, resumable streaming, higher output budgets and transparent Puter billing.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
+    "check": "npm run check:api && npm run check:service-worker && npm run check:app && npm run check:models",
     "check:api": "node --check api/read-url.js",
     "check:service-worker": "node --check service-worker.js",
-    "check:app": "node scripts/check-inline-scripts.cjs",
-    "check": "npm run check:app && npm run check:api && npm run check:service-worker && npm run test:fallback && npm run test:model-selector",
-    "test:fallback": "node scripts/test-puter-fallback.cjs",
-    "test:model-selector": "node scripts/test-model-selector.cjs"
+    "check:app": "node scripts/check-app.js",
+    "check:models": "node --test tests/model-catalogue.test.cjs"
   }
 }

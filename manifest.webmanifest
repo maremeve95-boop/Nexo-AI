@@ -1,8 +1,8 @@
 {
   "id": "./",
   "name": "Nexo AI",
-  "short_name": "Nexo AI",
-  "description": "Nexo AI: interfaz adaptable para móvil y PC, temas de contraste, uso real de Puter, memoria y herramientas de voz.",
+  "short_name": "Nexo",
+  "description": "Nexo AI: perfiles especializados de aprendizaje y programación, modelos dinámicos, respuestas continuables y herramientas creativas.",
   "lang": "es-ES",
   "start_url": "./index.html",
   "scope": "./",
